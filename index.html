@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Fracciones en Mi Vida! — Grado 6°</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #2ecc71;
+    --verde-oscuro: #27ae60;
+    --azul: #3498db;
+    --azul-oscuro: #2980b9;
+    --naranja: #e67e22;
+    --naranja-claro: #f39c12;
+    --rojo: #e74c3c;
+    --morado: #9b59b6;
+    --amarillo: #f1c40f;
+    --fondo: #fef9f0;
+    --blanco: #ffffff;
+    --gris: #ecf0f1;
+    --texto: #2c3e50;
+    --sombra: 0 4px 20px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 28px 24px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute; bottom: -30px; left: -30px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.2rem;
+    color: white;
+    text-shadow: 2px 3px 0px rgba(0,0,0,0.2);
+    letter-spacing: 1px;
+  }
+  .header p {
+    color: rgba(255,255,255,0.88);
+    font-size: 1rem;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  .header .emojis {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+  }
+
+  /* NAV TABS */
+  .tabs {
+    display: flex;
+    background: white;
+    border-bottom: 3px solid var(--gris);
+    overflow-x: auto;
+    padding: 0 16px;
+    gap: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .tab-btn {
+    padding: 14px 18px;
+    border: none;
+    background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: #7f8c8d;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { color: var(--texto); }
+  .tab-btn.active {
+    color: #764ba2;
+    border-bottom-color: #764ba2;
+  }
+
+  /* MAIN */
+  .main { padding: 24px 20px; max-width: 860px; margin: 0 auto; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* CARD */
+  .card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--sombra);
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* INSTRUCCIONES */
+  .instruccion-box {
+    background: linear-gradient(135deg, #e8f5e9, #f3e5f5);
+    border-left: 5px solid var(--morado);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .instruccion-box strong { color: var(--morado); }
+
+  /* ===== SECCIÓN 1: PIZZA ===== */
+  .pizza-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .pizza-wrapper {
+    position: relative;
+    width: 220px; height: 220px;
+  }
+  .pizza-svg { width: 100%; height: 100%; }
+
+  .slices-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 380px;
+  }
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+  .slider-row label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    min-width: 110px;
+    color: var(--texto);
+  }
+  input[type=range] {
+    flex: 1;
+    accent-color: var(--naranja);
+    height: 6px;
+    cursor: pointer;
+  }
+  .val-badge {
+    background: var(--naranja);
+    color: white;
+    font-weight: 800;
+    font-size: 1rem;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .fraccion-display {
+    background: linear-gradient(135deg, #fff8e1, #fffde7);
+    border: 3px solid var(--amarillo);
+    border-radius: 16px;
+    padding: 18px 28px;
+    text-align: center;
+    min-width: 200px;
+  }
+  .fraccion-grande {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    color: var(--naranja);
+  }
+  .frac-stack {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .frac-num { font-size: 2rem; line-height: 1; }
+  .frac-line { width: 48px; height: 3px; background: var(--naranja); border-radius: 2px; }
+  .frac-den { font-size: 2rem; line-height: 1; }
+  .fraccion-texto {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  /* ===== SECCIÓN 2: SITUACIONES ===== */
+  .situaciones-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media(max-width: 560px) { .situaciones-grid { grid-template-columns: 1fr; } }
+
+  .situacion-card {
+    border-radius: 16px;
+    padding: 18px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .situacion-card:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
+  .situacion-card.selected { border-color: var(--morado); box-shadow: 0 0 0 4px rgba(155,89,182,0.15); }
+  .situacion-card .emoji-big { font-size: 2.5rem; margin-bottom: 8px; display: block; }
+  .situacion-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+  .situacion-card p { font-size: 0.88rem; line-height: 1.6; color: #555; }
+  .situacion-card .pregunta {
+    margin-top: 10px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--texto);
+  }
+  .sit-1 { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+  .sit-2 { background: linear-gradient(135deg, #d4fc79, #96e6a1); }
+  .sit-3 { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
+  .sit-4 { background: linear-gradient(135deg, #fccb90, #d57eeb); }
+
+  .respuesta-area {
+    margin-top: 20px;
+    display: none;
+  }
+  .respuesta-area.visible { display: block; }
+
+  .respuesta-form {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--sombra);
+    border-top: 5px solid var(--morado);
+  }
+  .respuesta-form h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    color: var(--morado);
+    margin-bottom: 16px;
+  }
+  .form-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 120px;
+  }
+  .form-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #555;
+  }
+  .form-group input, .form-group textarea {
+    border: 2px solid var(--gris);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--morado);
+  }
+  .form-group textarea { resize: vertical; min-height: 70px; }
+  .frac-input {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .frac-input input {
+    width: 60px !important;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.1rem !important;
+  }
+  .frac-divider {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--morado);
+  }
+
+  /* DIBUJO CANVAS */
+  .dibujo-section {
+    margin-top: 16px;
+  }
+  .dibujo-section label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #555;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .canvas-wrapper {
+    border: 3px dashed var(--morado);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fafafa;
+    position: relative;
+  }
+  #drawCanvas {
+    display: block;
+    width: 100%;
+    height: 200px;
+    cursor: crosshair;
+    touch-action: none;
+  }
+  .canvas-tools {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    background: white;
+    border-top: 2px solid var(--gris);
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .color-btn {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .color-btn:hover { transform: scale(1.2); }
+  .color-btn.active { border-color: #333; transform: scale(1.15); }
+  .tool-btn {
+    padding: 6px 14px;
+    border: 2px solid var(--gris);
+    border-radius: 20px;
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tool-btn:hover { background: var(--gris); }
+  .tool-btn.active { background: var(--morado); color: white; border-color: var(--morado); }
+  .size-select {
+    padding: 4px 8px;
+    border: 2px solid var(--gris);
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.82rem;
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* BTN */
+  .btn {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-morado { background: linear-gradient(135deg, #9b59b6, #764ba2); color: white; }
+  .btn-verde { background: linear-gradient(135deg, #2ecc71, #27ae60); color: white; }
+  .btn-naranja { background: linear-gradient(135deg, #e67e22, #f39c12); color: white; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+  .btn:active { transform: translateY(0); }
+
+  /* RESPUESTAS GUARDADAS */
+  .respuestas-guardadas { margin-top: 20px; }
+  .resp-item {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid var(--verde);
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .resp-item .resp-titulo {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--morado);
+    margin-bottom: 6px;
+  }
+  .resp-item .resp-frac {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    color: var(--naranja);
+  }
+  .resp-item .resp-exp {
+    font-size: 0.88rem;
+    color: #666;
+    margin-top: 4px;
+  }
+  .resp-canvas-preview {
+    margin-top: 8px;
+    border-radius: 8px;
+    max-width: 100%;
+    border: 2px solid var(--gris);
+  }
+
+  /* ===== SECCIÓN 3: RECTA NUMÉRICA ===== */
+  .recta-container { overflow-x: auto; }
+  #rectaCanvas {
+    display: block;
+    border-radius: 12px;
+    background: #f8f9fa;
+    max-width: 100%;
+  }
+  .recta-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+  .recta-controls label { font-weight: 700; font-size: 0.9rem; }
+  .recta-controls select {
+    padding: 8px 14px;
+    border: 2px solid var(--gris);
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+  }
+  .recta-controls select:focus { border-color: var(--azul); }
+  .recta-info {
+    background: linear-gradient(135deg, #e3f2fd, #e8eaf6);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.7;
+  }
+  .recta-info span { color: var(--azul-oscuro); font-weight: 800; }
+
+  /* ===== SECCIÓN 4: DIARIO DE CAMPO ===== */
+  .diario-form {
+    display: grid;
+    gap: 16px;
+  }
+  .diario-form textarea {
+    border: 2px solid var(--gris);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    resize: vertical;
+    min-height: 90px;
+    outline: none;
+    transition: border-color 0.2s;
+    line-height: 1.6;
+  }
+  .diario-form textarea:focus { border-color: var(--morado); }
+  .diario-form label { font-weight: 700; font-size: 0.92rem; display: block; margin-bottom: 6px; }
+  .diario-form input[type=text] {
+    border: 2px solid var(--gris);
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s;
+  }
+  .diario-form input:focus { border-color: var(--morado); }
+
+  .calificacion-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .calif-btn {
+    padding: 10px 16px;
+    border: 3px solid var(--gris);
+    border-radius: 12px;
+    background: white;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    color: #555;
+  }
+  .calif-btn:hover { transform: scale(1.1); }
+  .calif-btn.selected {
+    border-color: var(--morado);
+    background: linear-gradient(135deg, #e8d5f5, #f3e5f5);
+    transform: scale(1.1);
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .modal-emoji { font-size: 3.5rem; margin-bottom: 16px; }
+  .modal h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.6rem;
+    color: var(--morado);
+    margin-bottom: 10px;
+  }
+  .modal p { color: #555; font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px; }
+
+  /* PROGRESO */
+  .progreso-bar-wrapper {
+    background: var(--gris);
+    border-radius: 20px;
+    height: 10px;
+    margin-top: 16px;
+    overflow: hidden;
+  }
+  .progreso-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde), #27ae60);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+  }
+  .progreso-texto {
+    font-size: 0.82rem;
+    color: #7f8c8d;
+    font-weight: 700;
+    text-align: right;
+    margin-top: 4px;
+  }
+
+  /* RESPONSIVE */
+  @media(max-width: 480px) {
+    .header h1 { font-size: 1.7rem; }
+    .main { padding: 16px 14px; }
+    .card { padding: 18px 16px; }
+    .tabs { padding: 0 6px; }
+    .tab-btn { padding: 12px 12px; font-size: 0.8rem; }
+  }
+
+  .badge-nuevo {
+    display: inline-block;
+    background: var(--rojo);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    vertical-align: middle;
+    margin-left: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .tip-box {
+    background: linear-gradient(135deg, #fff3cd, #ffeeba);
+    border: 2px solid var(--amarillo);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .tip-box strong { color: var(--naranja); }
+
+  .empty-state {
+    text-align: center;
+    padding: 30px 20px;
+    color: #aaa;
+    font-size: 0.95rem;
+  }
+  .empty-state .es-emoji { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="emojis">🍕 🎂 📏 ✏️</div>
+  <h1>¡Fracciones en Mi Vida!</h1>
+  <p>Actividad Práctica — Grado 6° · I.E. San José N.º 1 · Magangué</p>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="showSection('pizza')">🍕 Visualiza</button>
+  <button class="tab-btn" onclick="showSection('situaciones')">🌍 Situaciones</button>
+  <button class="tab-btn" onclick="showSection('recta')">📏 Recta Numérica</button>
+  <button class="tab-btn" onclick="showSection('diario')">📒 Diario <span class="badge-nuevo">✓</span></button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- ===== SECCIÓN 1: PIZZA ===== -->
+  <div class="section active" id="sec-pizza">
+    <div class="instruccion-box">
+      <strong>📌 Instrucción:</strong> Usa los deslizadores para dividir la pizza en partes iguales y colorear las que quieres. Observa cómo se forma la fracción y su significado.
+    </div>
+
+    <div class="card">
+      <div class="card-title">🍕 <span>La Pizza de la Familia</span></div>
+
+      <div class="pizza-container">
+        <div class="pizza-wrapper">
+          <svg class="pizza-svg" id="pizzaSvg" viewBox="0 0 220 220"></svg>
+        </div>
+
+        <div class="slices-control">
+          <div class="slider-row">
+            <label>Total de porciones:</label>
+            <input type="range" id="totalSlices" min="2" max="12" value="4" oninput="updatePizza()">
+            <div class="val-badge" id="totalVal">4</div>
+          </div>
+          <div class="slider-row">
+            <label>Porciones tomadas:</label>
+            <input type="range" id="takenSlices" min="0" max="4" value="1" oninput="updatePizza()">
+            <div class="val-badge" id="takenVal" style="background:var(--verde)">1</div>
+          </div>
+        </div>
+
+        <div class="fraccion-display">
+          <div class="fraccion-grande">
+            <span>Fracción:</span>
+            <div class="frac-stack">
+              <span class="frac-num" id="fNumPiz">1</span>
+              <div class="frac-line"></div>
+              <span class="frac-den" id="fDenPiz">4</span>
+            </div>
+            <span>de la pizza</span>
+          </div>
+          <div class="fraccion-texto" id="pizzaTexto">Se tomaron 1 de 4 porciones</div>
+        </div>
+      </div>
+
+      <div class="tip-box" style="margin-top:20px">
+        💡 <strong>Recuerda:</strong> El número de <em>abajo</em> (denominador) indica en cuántas partes iguales se dividió el todo. El número de <em>arriba</em> (numerador) indica cuántas partes se tomaron.
+      </div>
+    </div>
+
+    <!-- Otras representaciones -->
+    <div class="card">
+      <div class="card-title">🎂 <span>Más Ejemplos del Diario</span></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; text-align:center;">
+        <div style="padding:16px; background:linear-gradient(135deg,#fff8e1,#fffde7); border-radius:16px;">
+          <svg viewBox="0 0 100 100" width="90" style="display:block;margin:0 auto 10px">
+            <rect x="5" y="30" width="90" height="40" rx="6" fill="#f0b27a" stroke="#e67e22" stroke-width="3"/>
+            <line x1="35" y1="30" x2="35" y2="70" stroke="#e67e22" stroke-width="2.5"/>
+            <line x1="65" y1="30" x2="65" y2="70" stroke="#e67e22" stroke-width="2.5"/>
+            <rect x="5" y="30" width="30" height="40" rx="6" fill="#e67e22" opacity="0.7"/>
+          </svg>
+          <div style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#e67e22">1/3</div>
+          <div style="font-size:0.8rem;color:#777;margin-top:4px">de una barra de chocolate</div>
+        </div>
+        <div style="padding:16px; background:linear-gradient(135deg,#e8f5e9,#f1f8e9); border-radius:16px;">
+          <svg viewBox="0 0 100 100" width="90" style="display:block;margin:0 auto 10px">
+            <circle cx="50" cy="50" r="42" fill="#a9d18e" stroke="#27ae60" stroke-width="3"/>
+            <line x1="50" y1="8" x2="50" y2="92" stroke="#27ae60" stroke-width="2.5"/>
+            <line x1="8" y1="50" x2="92" y2="50" stroke="#27ae60" stroke-width="2.5"/>
+            <path d="M50,8 A42,42 0 0,1 92,50 L50,50 Z" fill="#27ae60" opacity="0.85"/>
+          </svg>
+          <div style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#27ae60">1/4</div>
+          <div style="font-size:0.8rem;color:#777;margin-top:4px">de una sandía</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECCIÓN 2: SITUACIONES ===== -->
+  <div class="section" id="sec-situaciones">
+    <div class="instruccion-box">
+      <strong>📌 Instrucción:</strong> Elige una situación de la vida cotidiana, identifica la fracción que representa y dibuja tu respuesta en el espacio disponible.
+    </div>
+
+    <div class="card">
+      <div class="card-title">🌍 <span>Situaciones Cotidianas</span></div>
+      <p style="font-size:0.9rem;color:#777;margin-bottom:16px;font-weight:600">👇 Selecciona una situación para responder:</p>
+
+      <div class="situaciones-grid">
+        <div class="situacion-card sit-1" onclick="selectSituacion(0)">
+          <span class="emoji-big">🥧</span>
+          <h3>El Pastel de Cumpleaños</h3>
+          <p>Juana compró un pastel y lo dividió en <strong>8 partes iguales</strong> para su fiesta. Sus amigos se comieron <strong>5 porciones</strong>.</p>
+          <div class="pregunta">¿Qué fracción del pastel se comieron?</div>
+        </div>
+        <div class="situacion-card sit-2" onclick="selectSituacion(1)">
+          <span class="emoji-big">📚</span>
+          <h3>El Libro de Ciencias</h3>
+          <p>Carlos tiene un libro de <strong>20 páginas</strong> y ya leyó <strong>12 páginas</strong> para la clase de mañana.</p>
+          <div class="pregunta">¿Qué fracción del libro ha leído?</div>
+        </div>
+        <div class="situacion-card sit-3" onclick="selectSituacion(2)">
+          <span class="emoji-big">⚽</span>
+          <h3>El Partido de Fútbol</h3>
+          <p>En el equipo de fútbol del colegio hay <strong>15 jugadores</strong>. Hoy asistieron al entrenamiento <strong>9 de ellos</strong>.</p>
+          <div class="pregunta">¿Qué fracción del equipo asistió?</div>
+        </div>
+        <div class="situacion-card sit-4" onclick="selectSituacion(3)">
+          <span class="emoji-big">🎵</span>
+          <h3>La Lista de Canciones</h3>
+          <p>María tiene una lista de <strong>10 canciones</strong> favoritas. De esas, ya aprendió a cantar <strong>3 canciones</strong>.</p>
+          <div class="pregunta">¿Qué fracción de canciones ya sabe?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="respuesta-area" id="respuestaArea">
+      <div class="respuesta-form">
+        <h3 id="respFormTitle">✏️ Responde la situación seleccionada</h3>
+        <p style="font-size:0.88rem;color:#777;margin-bottom:16px;font-weight:600" id="respFormDesc"></p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tu nombre:</label>
+            <input type="text" id="estudianteNombre" placeholder="Ej: Juan Pérez">
+          </div>
+          <div class="form-group">
+            <label>La fracción es:</label>
+            <div class="frac-input">
+              <input type="number" id="fracNumerador" placeholder="↑" min="0">
+              <span class="frac-divider">—</span>
+              <input type="number" id="fracDenominador" placeholder="↓" min="1">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:14px">
+          <label>¿Cómo llegaste a esa fracción? Explica con tus palabras:</label>
+          <textarea id="explicacion" placeholder="Escribe aquí tu explicación..."></textarea>
+        </div>
+
+        <div class="dibujo-section">
+          <label>📐 Representa la fracción con un dibujo:</label>
+          <div class="canvas-wrapper">
+            <canvas id="drawCanvas"></canvas>
+            <div class="canvas-tools">
+              <button class="color-btn active" style="background:#e74c3c" onclick="setColor('#e74c3c')" title="Rojo"></button>
+              <button class="color-btn" style="background:#3498db" onclick="setColor('#3498db')" title="Azul"></button>
+              <button class="color-btn" style="background:#2ecc71" onclick="setColor('#2ecc71')" title="Verde"></button>
+              <button class="color-btn" style="background:#f39c12" onclick="setColor('#f39c12')" title="Naranja"></button>
+              <button class="color-btn" style="background:#9b59b6" onclick="setColor('#9b59b6')" title="Morado"></button>
+              <button class="color-btn" style="background:#1a1a1a" onclick="setColor('#1a1a1a')" title="Negro"></button>
+              <select class="size-select" id="brushSize">
+                <option value="3">Fino</option>
+                <option value="6" selected>Medio</option>
+                <option value="12">Grueso</option>
+              </select>
+              <button class="tool-btn active" id="btnLapiz" onclick="setTool('draw')">✏️ Lápiz</button>
+              <button class="tool-btn" id="btnBorrador" onclick="setTool('erase')">🧽 Borrador</button>
+              <button class="tool-btn" onclick="clearCanvas()" style="color:var(--rojo)">🗑️ Borrar</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-morado" onclick="guardarRespuesta()">💾 Guardar Respuesta</button>
+          <button class="btn btn-naranja" onclick="limpiarForm()" style="background:linear-gradient(135deg,#95a5a6,#7f8c8d)">↺ Limpiar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="respuestas-guardadas" id="respuestasGuardadas">
+      <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--morado);margin-bottom:12px">📋 Respuestas Guardadas</h3>
+      <div id="listaRespuestas">
+        <div class="empty-state">
+          <span class="es-emoji">📝</span>
+          Aquí aparecerán las respuestas que guardes.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECCIÓN 3: RECTA NUMÉRICA ===== -->
+  <div class="section" id="sec-recta">
+    <div class="instruccion-box">
+      <strong>📌 Instrucción:</strong> Selecciona el denominador para dividir la recta numérica y observa cómo se ubican las fracciones entre 0 y 1. Haz clic en cualquier fracción para conocer su valor.
+    </div>
+
+    <div class="card">
+      <div class="card-title">📏 <span>Recta Numérica de Fracciones</span></div>
+
+      <div class="recta-controls">
+        <label>Dividir en:</label>
+        <select id="denominadorRecta" onchange="dibujarRecta()">
+          <option value="2">Medios (2)</option>
+          <option value="3">Tercios (3)</option>
+          <option value="4" selected>Cuartos (4)</option>
+          <option value="5">Quintos (5)</option>
+          <option value="6">Sextos (6)</option>
+          <option value="8">Octavos (8)</option>
+          <option value="10">Décimos (10)</option>
+        </select>
+      </div>
+
+      <div class="recta-container">
+        <canvas id="rectaCanvas" height="140"></canvas>
+      </div>
+
+      <div class="recta-info" id="rectaInfo">
+        👆 <span>Haz clic en un punto de la recta</span> para ver el valor de esa fracción.
+      </div>
+
+      <div class="tip-box" style="margin-top:14px">
+        💡 <strong>¿Lo sabías?</strong> En la recta numérica, cuanto mayor es el denominador, las partes son más pequeñas. ¡Por eso 1/8 es menos que 1/4!
+      </div>
+    </div>
+
+    <!-- Actividad de ubicación -->
+    <div class="card">
+      <div class="card-title">🎯 <span>Ubica la Fracción</span></div>
+      <p style="font-size:0.9rem;color:#666;margin-bottom:16px;font-weight:600">¿En qué posición de la recta está la siguiente fracción?</p>
+      <div id="retoBanner" style="text-align:center;padding:20px;background:linear-gradient(135deg,#e8d5f5,#f3e5f5);border-radius:16px;margin-bottom:16px;">
+        <div style="font-family:'Fredoka One',cursive;font-size:2rem;color:var(--morado)" id="retoFrac">3/4</div>
+        <div style="font-size:0.85rem;color:#777;margin-top:4px" id="retoTexto">¿Dónde está <strong>3/4</strong> en la recta de cuartos?</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-azul" onclick="nuevoReto()" style="background:linear-gradient(135deg,#3498db,#2980b9);color:white">🎲 Nuevo Reto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECCIÓN 4: DIARIO DE CAMPO ===== -->
+  <div class="section" id="sec-diario">
+    <div class="instruccion-box">
+      <strong>📌 Instrucción:</strong> Completa el diario de campo de esta sesión. Reflexiona sobre lo aprendido y cómo las fracciones aparecen en tu vida diaria.
+    </div>
+
+    <div class="card">
+      <div class="card-title">📒 <span>Mi Diario de Campo — Fracciones</span></div>
+
+      <div class="diario-form">
+        <div>
+          <label>👤 Nombre completo del estudiante:</label>
+          <input type="text" id="diarioNombre" placeholder="Ej: Pedro Antonio García">
+        </div>
+        <div>
+          <label>📅 Fecha: <span style="font-weight:400;color:#aaa">12/03/2026</span></label>
+        </div>
+
+        <div>
+          <label>1. ¿Qué aprendiste hoy sobre las fracciones?</label>
+          <textarea id="diarioQ1" placeholder="Escribe aquí lo que aprendiste..."></textarea>
+        </div>
+
+        <div>
+          <label>2. Escribe un ejemplo de fracción que uses en tu vida diaria (diferente a los vistos en clase):</label>
+          <textarea id="diarioQ2" placeholder="Ej: Cuando como la mitad de un arepa, eso es 1/2..."></textarea>
+        </div>
+
+        <div>
+          <label>3. ¿Qué parte de la actividad fue más difícil? ¿Por qué?</label>
+          <textarea id="diarioQ3" placeholder="Escribe tu dificultad y por qué crees que ocurrió..."></textarea>
+        </div>
+
+        <div>
+          <label>4. Escribe con tus palabras qué es el numerador y qué es el denominador:</label>
+          <textarea id="diarioQ4" placeholder="El numerador es... el denominador es..."></textarea>
+        </div>
+
+        <div>
+          <label>5. ¿Cómo te sentiste durante la actividad?</label>
+          <div class="calificacion-row" id="calfRow">
+            <button class="calif-btn" onclick="selectCalif(this,'😕 Confundido/a')">😕 Confundido/a</button>
+            <button class="calif-btn" onclick="selectCalif(this,'😐 Normal')">😐 Normal</button>
+            <button class="calif-btn" onclick="selectCalif(this,'🙂 Bien')">🙂 Bien</button>
+            <button class="calif-btn" onclick="selectCalif(this,'😄 Muy bien')">😄 Muy bien</button>
+            <button class="calif-btn" onclick="selectCalif(this,'🤩 Genial!')">🤩 Genial!</button>
+          </div>
+        </div>
+
+        <div>
+          <label>6. ¿Qué pregunta le harías al docente sobre fracciones?</label>
+          <textarea id="diarioQ5" placeholder="Escribe tu pregunta aquí..."></textarea>
+        </div>
+
+        <button class="btn btn-verde" onclick="guardarDiario()" style="width:100%;justify-content:center">
+          ✅ Guardar Diario de Campo
+        </button>
+      </div>
+
+      <!-- Progreso -->
+      <div style="margin-top:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span style="font-size:0.88rem;font-weight:700;color:#555">Progreso del diario:</span>
+          <span id="progresoPct" style="font-size:0.88rem;font-weight:800;color:var(--morado)">0%</span>
+        </div>
+        <div class="progreso-bar-wrapper">
+          <div class="progreso-bar" id="progresoBar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumen guardado -->
+    <div class="card" id="diarioGuardado" style="display:none;border-top:5px solid var(--verde)">
+      <div class="card-title" style="color:var(--verde)">✅ <span>Diario Guardado</span></div>
+      <div id="diarioResumen"></div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-emoji" id="modalEmoji">🎉</div>
+    <h2 id="modalTitle">¡Muy bien!</h2>
+    <p id="modalMsg">Tu respuesta fue guardada exitosamente.</p>
+    <button class="btn btn-morado" onclick="closeModal()">¡Entendido!</button>
+  </div>
+</div>
+
+<script>
+// ======== PIZZA ========
+const COLORS_PIZZA = {taken:'#e67e22', rest:'#fdebd0', crust:'#d4ac0d', center:'#f0b27a'};
+
+function updatePizza() {
+  const total = parseInt(document.getElementById('totalSlices').value);
+  const taken = Math.min(parseInt(document.getElementById('takenSlices').value), total);
+
+  document.getElementById('totalSlices').max = 12;
+  document.getElementById('takenSlices').max = total;
+  document.getElementById('takenSlices').value = taken;
+
+  document.getElementById('totalVal').textContent = total;
+  document.getElementById('takenVal').textContent = taken;
+  document.getElementById('fNumPiz').textContent = taken;
+  document.getElementById('fDenPiz').textContent = total;
+  document.getElementById('pizzaTexto').textContent = `Se tomaron ${taken} de ${total} porciones`;
+
+  const svg = document.getElementById('pizzaSvg');
+  svg.innerHTML = '';
+  const cx = 110, cy = 110, r = 100, rIn = 10;
+
+  // Crust
+  const crustCircle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  crustCircle.setAttribute('cx',cx); crustCircle.setAttribute('cy',cy);
+  crustCircle.setAttribute('r',r+5); crustCircle.setAttribute('fill','#c9973a');
+  svg.appendChild(crustCircle);
+
+  for (let i = 0; i < total; i++) {
+    const startAngle = (i / total) * 2 * Math.PI - Math.PI/2;
+    const endAngle = ((i+1) / total) * 2 * Math.PI - Math.PI/2;
+    const x1 = cx + r * Math.cos(startAngle);
+    const y1 = cy + r * Math.sin(startAngle);
+    const x2 = cx + r * Math.cos(endAngle);
+    const y2 = cy + r * Math.sin(endAngle);
+    const largeArc = (1/total) > 0.5 ? 1 : 0;
+    const color = i < taken ? COLORS_PIZZA.taken : COLORS_PIZZA.rest;
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',`M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${largeArc},1 ${x2},${y2} Z`);
+    path.setAttribute('fill', color);
+    path.setAttribute('stroke','#fff');
+    path.setAttribute('stroke-width','2');
+    svg.appendChild(path);
+  }
+
+  // Center
+  const center = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  center.setAttribute('cx',cx); center.setAttribute('cy',cy);
+  center.setAttribute('r',8); center.setAttribute('fill','#c9973a');
+  svg.appendChild(center);
+}
+updatePizza();
+
+// ======== SITUACIONES ========
+const situaciones = [
+  {titulo:'🥧 El Pastel de Cumpleaños', desc:'Juana dividió el pastel en 8 porciones. Sus amigos se comieron 5.', hint:'numerador=5, denominador=8'},
+  {titulo:'📚 El Libro de Ciencias', desc:'Carlos tiene 20 páginas y leyó 12.', hint:'numerador=12, denominador=20'},
+  {titulo:'⚽ El Partido de Fútbol', desc:'15 jugadores en el equipo, 9 asistieron al entrenamiento.', hint:'numerador=9, denominador=15'},
+  {titulo:'🎵 La Lista de Canciones', desc:'10 canciones favoritas, María sabe cantar 3.', hint:'numerador=3, denominador=10'},
+];
+let situacionActual = null;
+let drawColor = '#e74c3c';
+let drawTool = 'draw';
+const respuestasArr = [];
+
+function selectSituacion(idx) {
+  situacionActual = idx;
+  document.querySelectorAll('.situacion-card').forEach((c,i) => {
+    c.classList.toggle('selected', i===idx);
+  });
+  const sit = situaciones[idx];
+  document.getElementById('respFormTitle').textContent = '✏️ ' + sit.titulo;
+  document.getElementById('respFormDesc').textContent = sit.desc;
+  document.getElementById('respuestaArea').classList.add('visible');
+  clearCanvas();
+  window.scrollTo({top: document.getElementById('respuestaArea').offsetTop - 80, behavior:'smooth'});
+}
+
+// ======== CANVAS DIBUJO ========
+let isDrawing = false, lastX=0, lastY=0;
+
+function initCanvas() {
+  const canvas = document.getElementById('drawCanvas');
+  const wrapper = canvas.parentElement;
+  canvas.width = wrapper.clientWidth || 600;
+  canvas.height = 200;
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    if (e.touches) {
+      return [(e.touches[0].clientX - rect.left)*scaleX, (e.touches[0].clientY - rect.top)*scaleY];
+    }
+    return [(e.clientX - rect.left)*scaleX, (e.clientY - rect.top)*scaleY];
+  }
+
+  canvas.addEventListener('mousedown', e => { isDrawing=true; [lastX,lastY]=getPos(e); });
+  canvas.addEventListener('mousemove', e => {
+    if (!isDrawing) return;
+    draw(canvas, getPos(e));
+  });
+  canvas.addEventListener('mouseup', () => isDrawing=false);
+  canvas.addEventListener('mouseleave', () => isDrawing=false);
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); isDrawing=true; [lastX,lastY]=getPos(e); });
+  canvas.addEventListener('touchmove', e => { e.preventDefault(); if(!isDrawing) return; draw(canvas, getPos(e)); });
+  canvas.addEventListener('touchend', () => isDrawing=false);
+}
+
+function draw(canvas, [x, y]) {
+  const ctx = canvas.getContext('2d');
+  const size = parseInt(document.getElementById('brushSize').value);
+  ctx.beginPath();
+  ctx.moveTo(lastX, lastY);
+  ctx.lineTo(x, y);
+  if (drawTool === 'erase') {
+    ctx.strokeStyle = '#fafafa';
+    ctx.lineWidth = size * 4;
+  } else {
+    ctx.strokeStyle = drawColor;
+    ctx.lineWidth = size;
+  }
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+  [lastX, lastY] = [x, y];
+}
+
+function setColor(c) {
+  drawColor = c;
+  document.querySelectorAll('.color-btn').forEach(b => {
+    b.classList.toggle('active', b.style.background === c || b.style.background === c.toLowerCase());
+  });
+  setTool('draw');
+}
+
+function setTool(t) {
+  drawTool = t;
+  document.getElementById('btnLapiz').classList.toggle('active', t==='draw');
+  document.getElementById('btnBorrador').classList.toggle('active', t==='erase');
+}
+
+function clearCanvas() {
+  const canvas = document.getElementById('drawCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+
+window.addEventListener('resize', () => {
+  const canvas = document.getElementById('drawCanvas');
+  const imgData = canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height);
+  const wrapper = canvas.parentElement;
+  canvas.width = wrapper.clientWidth || 600;
+  canvas.getContext('2d').putImageData(imgData,0,0);
+});
+
+// ======== GUARDAR RESPUESTA ========
+function guardarRespuesta() {
+  const nombre = document.getElementById('estudianteNombre').value.trim();
+  const num = document.getElementById('fracNumerador').value;
+  const den = document.getElementById('fracDenominador').value;
+  const exp = document.getElementById('explicacion').value.trim();
+
+  if (!nombre) { showModal('⚠️','Falta tu nombre','Por favor escribe tu nombre antes de guardar.'); return; }
+  if (!num || !den) { showModal('⚠️','Fracción incompleta','Escribe el numerador y el denominador de la fracción.'); return; }
+  if (situacionActual === null) { showModal('⚠️','Sin situación','Elige una situación primero.'); return; }
+
+  const canvas = document.getElementById('drawCanvas');
+  const imgData = canvas.toDataURL();
+
+  respuestasArr.push({
+    nombre, num, den, exp, imgData,
+    situacion: situaciones[situacionActual].titulo,
+    hora: new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})
+  });
+
+  renderRespuestas();
+  showModal('🎉','¡Guardado!',`¡Excelente trabajo, ${nombre}! Tu respuesta ha sido registrada.`);
+  limpiarForm();
+}
+
+function renderRespuestas() {
+  const lista = document.getElementById('listaRespuestas');
+  if (respuestasArr.length === 0) {
+    lista.innerHTML = '<div class="empty-state"><span class="es-emoji">📝</span>Aquí aparecerán las respuestas que guardes.</div>';
+    return;
+  }
+  lista.innerHTML = respuestasArr.map((r,i) => `
+    <div class="resp-item">
+      <div class="resp-titulo">${r.situacion} — ${r.nombre} <span style="color:#aaa;font-weight:400;font-size:0.8rem">(${r.hora})</span></div>
+      <div class="resp-frac">Fracción: ${r.num}/${r.den}</div>
+      ${r.exp ? `<div class="resp-exp">💬 "${r.exp}"</div>` : ''}
+      ${r.imgData !== 'data:,' ? `<img class="resp-canvas-preview" src="${r.imgData}" alt="Dibujo">` : ''}
+    </div>
+  `).join('');
+}
+
+function limpiarForm() {
+  document.getElementById('estudianteNombre').value = '';
+  document.getElementById('fracNumerador').value = '';
+  document.getElementById('fracDenominador').value = '';
+  document.getElementById('explicacion').value = '';
+  clearCanvas();
+}
+
+// ======== RECTA NUMÉRICA ========
+function dibujarRecta() {
+  const canvas = document.getElementById('rectaCanvas');
+  const den = parseInt(document.getElementById('denominadorRecta').value);
+  const wrapper = canvas.parentElement;
+  canvas.width = Math.min(wrapper.clientWidth, 780);
+  canvas.height = 140;
+
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  const pad = 50, y = 75;
+  const lineWidth = canvas.width - pad*2;
+
+  // Fondo
+  ctx.fillStyle = '#f8f9fa';
+  ctx.roundRect(0,0,canvas.width,canvas.height,12);
+  ctx.fill();
+
+  // Línea principal
+  ctx.beginPath();
+  ctx.moveTo(pad,y); ctx.lineTo(pad+lineWidth,y);
+  ctx.strokeStyle = '#bdc3c7'; ctx.lineWidth = 3; ctx.stroke();
+
+  // Flechas
+  ctx.beginPath();
+  ctx.moveTo(pad-10,y); ctx.lineTo(pad+5,y-7); ctx.lineTo(pad+5,y+7); ctx.closePath();
+  ctx.fillStyle = '#bdc3c7'; ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(pad+lineWidth+10,y); ctx.lineTo(pad+lineWidth-5,y-7); ctx.lineTo(pad+lineWidth-5,y+7); ctx.closePath();
+  ctx.fill();
+
+  for (let i = 0; i <= den; i++) {
+    const x = pad + (i/den)*lineWidth;
+    const isEnd = (i === 0 || i === den);
+    const h = isEnd ? 22 : 16;
+
+    ctx.beginPath();
+    ctx.moveTo(x, y-h); ctx.lineTo(x, y+h);
+    ctx.strokeStyle = isEnd ? '#2c3e50' : '#7f8c8d';
+    ctx.lineWidth = isEnd ? 3 : 2; ctx.stroke();
+
+    // Fracción label
+    ctx.font = `bold 14px 'Nunito', sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = i < den && i > 0 ? '#764ba2' : '#2c3e50';
+
+    if (i === 0) {
+      ctx.fillText('0', x, y+36);
+    } else if (i === den) {
+      ctx.fillText('1', x, y+36);
+    } else {
+      ctx.fillStyle = '#764ba2';
+      ctx.font = `800 13px 'Nunito', sans-serif`;
+      ctx.fillText(i, x, y-30);
+      // Línea de fracción
+      ctx.beginPath(); ctx.moveTo(x-8,y-22); ctx.lineTo(x+8,y-22);
+      ctx.strokeStyle='#764ba2'; ctx.lineWidth=1.5; ctx.stroke();
+      ctx.fillText(den, x, y-10);
+    }
+
+    // Punto coloreado
+    ctx.beginPath();
+    ctx.arc(x,y, i < den && i > 0 ? 6 : 8, 0, Math.PI*2);
+    ctx.fillStyle = i < den && i > 0 ? '#9b59b6' : '#2c3e50';
+    ctx.fill();
+    ctx.strokeStyle='white'; ctx.lineWidth=2; ctx.stroke();
+  }
+
+  // Click handler
+  canvas.onclick = function(e) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const clickX = (e.clientX - rect.left) * scaleX;
+    const closest = Math.round(((clickX - pad) / lineWidth) * den);
+    const clampd = Math.max(0, Math.min(den, closest));
+    const info = document.getElementById('rectaInfo');
+    if (clampd === 0) info.innerHTML = `📍 Estás en el punto <span>0</span> — el inicio de la recta.`;
+    else if (clampd === den) info.innerHTML = `📍 Estás en el punto <span>1</span> — el entero completo.`;
+    else info.innerHTML = `📍 Seleccionaste <span>${clampd}/${den}</span> — esta fracción tiene ${clampd} parte(s) de ${den} partes iguales.`;
+  };
+}
+
+const retosFracciones = [];
+function nuevoReto() {
+  const den = parseInt(document.getElementById('denominadorRecta').value);
+  const num = Math.floor(Math.random()*(den-1))+1;
+  document.getElementById('retoFrac').textContent = `${num}/${den}`;
+  const nombres = {2:'medios',3:'tercios',4:'cuartos',5:'quintos',6:'sextos',8:'octavos',10:'décimos'};
+  document.getElementById('retoTexto').innerHTML = `¿Dónde está <strong>${num}/${den}</strong> en la recta de ${nombres[den] || den}?`;
+}
+
+window.addEventListener('resize', dibujarRecta);
+
+// ======== DIARIO ========
+let calfSeleccionada = '';
+
+function selectCalif(btn, val) {
+  calfSeleccionada = val;
+  document.querySelectorAll('.calif-btn').forEach(b => b.classList.toggle('selected', b===btn));
+  actualizarProgreso();
+}
+
+function actualizarProgreso() {
+  const campos = ['diarioNombre','diarioQ1','diarioQ2','diarioQ3','diarioQ4','diarioQ5'];
+  const llenos = campos.filter(id => document.getElementById(id) && document.getElementById(id).value.trim().length > 0).length;
+  const total = campos.length + 1; // +1 por emoción
+  const extra = calfSeleccionada ? 1 : 0;
+  const pct = Math.round(((llenos+extra)/total)*100);
+  document.getElementById('progresoBar').style.width = pct+'%';
+  document.getElementById('progresoPct').textContent = pct+'%';
+}
+
+['diarioNombre','diarioQ1','diarioQ2','diarioQ3','diarioQ4','diarioQ5'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', actualizarProgreso);
+});
+
+function guardarDiario() {
+  const nombre = document.getElementById('diarioNombre').value.trim();
+  if (!nombre) { showModal('⚠️','Falta tu nombre','Por favor escribe tu nombre en el diario.'); return; }
+
+  const q1 = document.getElementById('diarioQ1').value.trim();
+  const q2 = document.getElementById('diarioQ2').value.trim();
+  if (!q1 || !q2) { showModal('⚠️','Diario incompleto','Por favor responde al menos las primeras dos preguntas.'); return; }
+
+  document.getElementById('diarioGuardado').style.display = 'block';
+  document.getElementById('diarioResumen').innerHTML = `
+    <p style="font-size:0.9rem;color:#555;margin-bottom:16px">
+      <strong>${nombre}</strong> completó su diario de campo el <strong>12/03/2026</strong>.
+    </p>
+    <div style="display:grid;gap:10px">
+      ${q1 ? `<div style="background:var(--gris);padding:12px 16px;border-radius:12px"><strong>¿Qué aprendiste?</strong><br><span style="font-size:0.88rem">${q1}</span></div>` : ''}
+      ${q2 ? `<div style="background:var(--gris);padding:12px 16px;border-radius:12px"><strong>Ejemplo de tu vida:</strong><br><span style="font-size:0.88rem">${q2}</span></div>` : ''}
+      ${calfSeleccionada ? `<div style="background:linear-gradient(135deg,#e8d5f5,#f3e5f5);padding:12px 16px;border-radius:12px"><strong>¿Cómo me sentí?</strong> ${calfSeleccionada}</div>` : ''}
+    </div>
+  `;
+  showModal('📒','¡Diario Guardado!',`¡Excelente trabajo, ${nombre}! Tu diario de campo ha sido registrado correctamente.`);
+}
+
+// ======== TABS ========
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (id === 'recta') { setTimeout(dibujarRecta, 50); }
+}
+
+// ======== MODAL ========
+function showModal(emoji, title, msg) {
+  document.getElementById('modalEmoji').textContent = emoji;
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalMsg').textContent = msg;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+}
+
+// ======== INIT ========
+document.addEventListener('DOMContentLoaded', () => {
+  initCanvas();
+  updatePizza();
+  setTimeout(dibujarRecta, 100);
+});
+</script>
+</body>
+</html>
